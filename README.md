@@ -1,13 +1,20 @@
 # Hyperpolarised Gas MRI Segmentation
 
-Segmentation of the ventilated lung on hyperpolarised gas MRI with a 3D convolutional neural network. This repository contains the trained model and the configuration needed to run inference.
+Trained deep learning model that segments the ventilated lung on hyperpolarised gas MRI.
 
-> **Legacy software.** The model uses [NiftyNet](https://github.com/NifTK/NiftyNet) with TensorFlow 1.15, both of
-> which are no longer maintained. Use Linux x86_64. Installation from `environment.yml` and CPU inference were
-> checked on Linux using synthetic images; GPU inference has not been re-tested. The standard TensorFlow 1.15
-> package does not run on Apple silicon.
+## Paper
 
-## Installation
+If you use this model, please cite:
+
+Astley JR, Biancardi AM, Hughes PJC, Marshall H, Smith LJ, Collier GJ, Eaden JA, Weatherley ND, Hatton MQ, Wild JM, Tahir BA. **Large-scale investigation of deep learning approaches for ventilated lung segmentation using multi-nuclear hyperpolarized gas MRI**. *Scientific Reports*, 2022. [https://doi.org/10.1038/s41598-022-14672-2](https://doi.org/10.1038/s41598-022-14672-2)
+
+An earlier version of this work: [MICCAI Thoracic Image Analysis 2020](https://doi.org/10.1007/978-3-030-62469-9_3).
+
+The model runs with NiftyNet and TensorFlow 1.15, which are no longer maintained. Use **Linux (x86_64)**. The instructions below were checked on Linux using a CPU.
+
+## 1. Install
+
+You need [conda](https://docs.conda.io) and [Git LFS](https://git-lfs.com) (the trained model is stored with Git LFS).
 
 ```bash
 git lfs install
@@ -17,30 +24,32 @@ conda env create -f environment.yml
 conda activate hyperpolarised-gas-mri-segmentation
 ```
 
-A CPU is used by default. For GPU inference install `tensorflow-gpu==1.15.*` with a matching CUDA toolkit and set
-`num_gpus` in `config_inference.ini`.
+## 2. Prepare your images
 
-## Usage
+Put your hyperpolarised gas (129Xe) ventilation MRI scans in a folder called `input/`, one 3D NIfTI file (`.nii` or `.nii.gz`) per scan.
 
-Hyperpolarised gas (129Xe) ventilation MRI as NIfTI files in `input/`.
+## 3. Run inference
+
+From the repository folder:
 
 ```bash
 bash run_inference.sh
 ```
 
-Segmentations are written to `output/` as `window_seg_<subject>__niftynet_out.nii.gz` (1 = segmented region).
-NiftyNet also writes file lists and logs into `model/`; delete `model/*.csv` before running on a new set of files.
+Each segmentation is saved as `output/window_seg_<file name>__niftynet_out.nii.gz` (1 = ventilated lung, 0 = background).
+
+Before running on a different set of images, delete the file lists left by the previous run:
+
+```bash
+rm -f model/*.csv
+```
 
 ## Troubleshooting
 
-For anisotropic or unusually formatted images, try changing `border` (for example `(8, 8, 8)`),
-`spatial_window_size`, `axcodes` or `volume_padding_size` in `config_inference.ini`.
+If a result looks poor, for example with very anisotropic or unusually formatted images, try changing these
+settings in the configuration file: `border` (for example `(8, 8, 8)`), `spatial_window_size`, `axcodes` or
+`volume_padding_size`. Each image must be at least as large as the inference window after resampling to 1 mm.
 
 ## Intended use
 
-Research use only. Not a medical device and not for clinical decision-making. The model was trained at the
-University of Sheffield; check the paper for the data it was developed on.
-
-## Paper
-
-Astley JR, Biancardi AM, Hughes PJC, Marshall H, Smith LJ, Collier GJ, Eaden JA, Weatherley ND, Hatton MQ, Wild JM, Tahir BA. **Large-scale investigation of deep learning approaches for ventilated lung segmentation using multi-nuclear hyperpolarized gas MRI**. *Scientific reports*, 2022. https://doi.org/10.1038/s41598-022-14672-2
+Research use only. This is not a medical device and must not be used for clinical decision-making.

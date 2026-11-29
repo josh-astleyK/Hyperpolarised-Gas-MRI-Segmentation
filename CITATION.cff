@@ -27,7 +27,7 @@ authors:
 preferred-citation:
   type: article
   title: "Large-scale investigation of deep learning approaches for ventilated lung segmentation using multi-nuclear hyperpolarized gas MRI"
-  journal: "Scientific reports"
+  journal: "Scientific Reports"
   year: 2022
   doi: "10.1038/s41598-022-14672-2"
   authors:
