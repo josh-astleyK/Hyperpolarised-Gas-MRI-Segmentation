@@ -10,7 +10,7 @@ Astley JR, Biancardi AM, Hughes PJC, Marshall H, Smith LJ, Collier GJ, Eaden JA,
 
 An earlier version of this work: [MICCAI Thoracic Image Analysis 2020](https://doi.org/10.1007/978-3-030-62469-9_3).
 
-The model runs with NiftyNet and TensorFlow 1.15, which are no longer maintained. Use **Linux (x86_64)**. The instructions below were checked on Linux using a CPU.
+The model runs with NiftyNet and TensorFlow 1.15, which are no longer maintained. Use **Linux (x86_64)**.
 
 ## 1. Install
 
